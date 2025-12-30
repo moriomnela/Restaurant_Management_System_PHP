@@ -44,10 +44,14 @@ include "../config/db.php"; // Database connection
     
 <!-- Sidebar -->
 <div class="sidebar">
-    <a href="index.php">Dashboard</a>
-    <a href="users.php">Login Users</a>
-    <a href="contact_msg.php">Contact Messages</a>
-    <a href="contact_msg.php" class="active">Add A Product</a>
+	<div class="logo">
+		<a href="../index.php"><img src="../assets/img/All_img/footerLogo.png" alt=""></a>
+	</div>
+    <a href="contact_msg.php">Messages</a>
+    <a href="product_add_form.php" class="active">Add Products</a>
+    <a href="products_view.php">All Products</a>
+    <a href="orders.php">All Orders</a>
+    <a href="users.php">All Users</a>
 </div>
 
 <!-- Main content -->

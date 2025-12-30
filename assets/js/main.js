@@ -46,6 +46,8 @@ $(window).on('scroll', function () {
 });
 
 
+
+
 //Initialize Bannar Swiper
 var swiper = new Swiper(".banner-slider", {
 	loop: true,

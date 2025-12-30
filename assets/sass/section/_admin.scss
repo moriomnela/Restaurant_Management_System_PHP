@@ -7,8 +7,11 @@
   left: 0;
   background-color: #072f25;
   padding-top: 20px;  
+  .logo a:hover {
+    background-color: transparent;
+  }
 
-  a {
+   a {
     display: block;
     color: white;
     padding: 12px;
@@ -261,4 +264,51 @@
   }
 }
 
+// All Orders
+.all-orders {
+    max-width: 1200px;
+    margin: 50px auto;   
+    padding: 20px;
+    background: #fff;
+    border-radius: 10px;
+    box-shadow: 0 0 15px rgba(0,0,0,0.1);
 
+    h2 {
+        text-align: center;
+        margin-bottom: 30px;
+        color: #333;
+        font-size: 28px;
+    }
+
+    .orders-table {
+        width: 100%;
+        border-collapse: collapse;
+
+        th, td {
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            text-align: center;
+        }
+
+        th {
+            background-color: #072f25;
+            color: #fff;
+            text-transform: uppercase;
+        }
+
+        tr:nth-child(even) {
+            background-color: #f9f9f9;
+        }
+
+        tr:hover {
+            background-color: #f1f1f1;
+        }
+    }
+
+    .no-orders {
+        text-align: center;
+        font-size: 18px;
+        color: #666;
+        padding: 50px 0;
+    }
+}

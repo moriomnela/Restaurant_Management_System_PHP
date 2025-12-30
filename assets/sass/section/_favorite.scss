@@ -20,6 +20,7 @@
             width: 220px;
             text-align: center;
             position: relative;
+            padding: 40px 0;
             transition: transform 0.3s ease;
 
             &:hover {
@@ -33,10 +34,11 @@
             }
 
             .favorite-info {
-                padding: 15px;
                 h5 {
                     font-size: 18px;
                     margin-bottom: 5px;
+                    color: #000;
+                    margin-top: 30px;
                 }
                 p {
                     font-size: 16px;
@@ -47,7 +49,7 @@
             .favorite-action {
                 position: absolute;
                 top: 10px;
-                right: 10px;
+                right: 10px;  
                 .heart-btn {
                     font-size: 18px;
                     color: #EB1400;

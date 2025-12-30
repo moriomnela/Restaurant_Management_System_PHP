@@ -75,7 +75,16 @@ $result = mysqli_query($conn, $sql);
 									<div class="call-icon">
 										<i class="fas fa-user"></i>
 									</div>
-									<a href="login.php">Login/Signup</a>
+									<?php
+									session_start();
+									if(isset($_SESSION['user_id'])) {
+										// User logged in
+										echo '<a href="actions/logout.php">Logout</a>';
+									} else {
+										// User not logged in
+										echo '<a href="login.php">Login/Signup</a>';
+									}
+									?>
 								</div>
 								<div class="social-icons">
 									<li>

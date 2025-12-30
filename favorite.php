@@ -87,7 +87,22 @@ $result = $stmt->get_result();
 									<div class="call-icon">
 										<i class="fas fa-user"></i>
 									</div>
-									<a href="login.php">Login/Signup</a>
+									<?php
+									// Start session safely
+									if (session_status() == PHP_SESSION_NONE) {
+										session_start();
+									}
+
+									// Check if user is logged in
+									if (isset($_SESSION['user_id'])) {
+										// User logged in
+										echo '<a href="logout.php">Logout</a>';
+									} else {
+										// User not logged in
+										echo '<a href="login.php">Login/Signup</a>';
+									}
+									?>
+
 								</div>
 								<div class="social-icons">
 									<li>
@@ -184,11 +199,11 @@ $result = $stmt->get_result();
 						<?php while($row = mysqli_fetch_assoc($result)): ?>
 							<div class="favorite-card">
 								<div class="favorite-img">
-									<img src="../assets/img/menu-list/<?php echo $row['image']; ?>" alt="<?php echo $row['title']; ?>">
+									<img src="assets/img/menu-list/<?php echo $row['image']; ?>" alt="<?php echo $row['title']; ?>">
 								</div>
 								<div class="favorite-info">
 									<h5><?php echo $row['title']; ?></h5>
-									<p>৳<?php echo $row['price']; ?></p>
+									<p class="m-0">৳<?php echo $row['price']; ?></p>
 								</div>
 								<div class="favorite-action">
 									<a href="../actions/favorite_toggle.php?id=<?php echo $row['product_id']; ?>" class="heart-btn">

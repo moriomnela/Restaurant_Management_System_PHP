@@ -67,26 +67,33 @@ include "config/db.php";
 							</ul>
 						</div>
 						<div class="col-xl-4">
-						<div class="top_header_right">
+							<div class="top_header_right">
 								<div class="contactinfo">
 									<div class="call-icon">
 										<i class="fas fa-user"></i>
 									</div>
-									<a href="login.php">Login/Signup</a>
+									<?php
+									// Start session safely
+									if (session_status() == PHP_SESSION_NONE) {
+										session_start();
+									}
+
+									// Check if user is logged in
+									if (isset($_SESSION['user_id'])) {
+										// User logged in
+										echo '<a href="logout.php">Logout</a>';
+									} else {
+										// User not logged in
+										echo '<a href="login.php">Login/Signup</a>';
+									}
+									?>
+
 								</div>
 								<div class="social-icons">
-									<li>
-									<a href="https://www.facebook.com/"><i class="fab fa-facebook-f"></i></a>
-									</li>
-									<li>
-										<a href="#"><i class="fab fa-twitter"></i></a>
-									</li>
-									<li>
-										<a href="#"><i class="fab fa-linkedin-in"></i></a>
-									</li>
-									<li>
-										<a href="#"><i class="fab fa-instagram"></i></a>
-									</li>
+									<li><a href="https://www.facebook.com/"><i class="fab fa-facebook-f"></i></a></li>
+									<li><a href="#"><i class="fab fa-twitter"></i></a></li>
+									<li><a href="#"><i class="fab fa-linkedin-in"></i></a></li>
+									<li><a href="#"><i class="fab fa-instagram"></i></a></li>
 								</div>
 							</div>
 						</div>
